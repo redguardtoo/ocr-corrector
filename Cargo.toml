@@ -1,0 +1,26 @@
+[package]
+name = "ocr-corrector"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "A lightweight Chinese OCR text correction engine for recipe text"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "ocr-correct"
+path = "src/bin/ocr-correct.rs"
+
+[[bin]]
+name = "ocr-build-model"
+path = "src/bin/ocr-build-model/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "0.2"
